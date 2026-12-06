@@ -2,7 +2,7 @@
 
 - 日期：2026-12-06
 - 状态：待所有者确认
-- 涉及：仓库根目录 8 个附件文件、`data/README.md`
+- 涉及：仓库根目录 8 个附件文件、`data/README.md`、`.gitignore`、repo-guard
 - 提交：附件在 `488e325` 加入，`.gitignore` 在 `6e8ec7d` 已先行生效
 
 ## 背景
@@ -18,19 +18,22 @@
 1. 8 个附件从索引移除（`git rm --cached`），本地文件保留，仓库根目录不再出现附件。
 2. 在 `data/README.md` 记录文件清单、规模、SHA-256 与口径提醒，数据改由团队渠道传递。
 3. 不改写历史：`488e325` 仍可取出文件，代价是历史里仍有这份副本。是否彻底清除，由所有者决定后单独处理。
+4. 增加 `code/tools/check_repo.py`、pre-commit 钩子和 CI，拦截数据文件、超大文件和疑似密钥；把附件固定在 `data/local/incoming/`，并在 `.gitignore` 中保留 `/附件*` 作为第二道防线。
 
 ## 影响
 
 - 新克隆的仓库不再自带数据，需要按 `data/README.md` 找队友拿，并核对校验值。
-- 工作区里已有的附件不受影响，仍留在本机 `data/` 下，只是不再被 Git 跟踪。
+- 工作区里已有的附件不受影响，仍留在本机 `data/local/incoming/` 下，只是不再被 Git 跟踪。
 - 仓库工作树从约 6.2 MB 降到不足 100 KB；历史对象不变（打包后约 5.3 MiB）。
+- 以后提交会先经过 repo-guard；数据/大文件/密钥在本地就会被拦截，CI 再检查一次。
 
 ## 恢复
 
 单个文件：
 
 ```bash
-git show 488e325:附件2_完整清洗面板.csv > 附件2_完整清洗面板.csv
+mkdir -p data/local/incoming
+git show 488e325:附件2_完整清洗面板.csv > data/local/incoming/附件2_完整清洗面板.csv
 ```
 
 整体退回本次改动（仅限本地，未推送时）：
@@ -41,3 +44,9 @@ git restore --staged .
 ```
 
 如果确认附件必须公开，正确做法是发起一次明确的发布评审并把结论写进本文档，而不是用 `git add -f` 绕过 `.gitignore`。
+
+## 相关文档
+
+- [`docs/workflow.md`](../workflow.md) 第 8.5 节：历史清理
+- [`docs/data-policy.md`](../data-policy.md)：数据分级与提交红线
+- [`data/README.md`](../../data/README.md)：本地数据清单与 SHA-256

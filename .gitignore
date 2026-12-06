@@ -15,7 +15,9 @@ secrets*.yml
 config.local.*
 settings.local.*
 
-# Raw / private / local data: only documentation is tracked by default
+# Raw / private / local data: only documentation is tracked by default.
+# Put received files in data/local/incoming, working files in data/local/working.
+# Never use `git add -f` on data files unless the team has approved publication.
 /data/**
 !/data/README.md
 /data_raw/
@@ -27,10 +29,15 @@ settings.local.*
 /cleaned_data/
 /cleaned_data_conservative/
 
-# Tables and original contest attachments require an explicit publication review
+# Contest attachments kept at the repository root: local only, never tracked.
+/附件*
+
+# Tables, archives and model artifacts require an explicit publication review.
+# `.gitignore` does not protect files that are already tracked.
 *.xlsx
 *.xls
 *.csv
+*.tsv
 *.parquet
 *.feather
 *.db
@@ -39,9 +46,26 @@ settings.local.*
 *.zip
 *.7z
 *.rar
+*.tar
+*.gz
+*.bz2
+*.xz
+*.h5
+*.hdf5
+*.nc
+*.mat
+*.pkl
+*.joblib
+*.npy
+*.npz
+*.pt
+*.pth
+*.onnx
 
-# Contest attachments kept at repository root: local only, see data/README.md
-/附件*
+# Approved, aggregated result tables may be tracked under results/.
+# They still need review: no row-level data, no personal information.
+!results/**/*.csv
+!results/**/*.tsv
 
 # Python environments and generated files
 .venv/
@@ -56,7 +80,12 @@ __pycache__/
 .coverage
 htmlcov/
 
-# Package caches and editor settings
+# R / MATLAB / editor settings
+.Rhistory
+.RData
+.Rproj.user/
+*.asv
+*.m~
 node_modules/
 .vscode/
 .idea/

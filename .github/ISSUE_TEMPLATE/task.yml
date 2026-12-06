@@ -1,0 +1,68 @@
+name: 任务
+description: 记录一项可交付的建模、数据、代码或论文任务
+title: "[任务] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        一个 Issue 只做一件事。任务变大时拆成子 Issue。
+        涉及原始/受限数据时，先看 [数据政策](https://github.com/A2020-hub/Urban-Railway-Mathematical-Predicting-Model/blob/main/docs/data-policy.md)。
+
+  - type: input
+    id: owner
+    attributes:
+      label: 负责人
+      description: GitHub 用户名；多人协作时写主负责人
+      placeholder: "@username"
+    validations:
+      required: true
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: 目标
+      description: 要解决什么问题？为什么现在做？
+      placeholder: 例如：建立城市-日客流基线，给出验证期 MAE。
+    validations:
+      required: true
+
+  - type: textarea
+    id: done
+    attributes:
+      label: 完成条件
+      description: 可验证的交付物，不要写“做完”
+      placeholder: |
+        - [ ] 脚本 code/...
+        - [ ] 结果 results/...
+        - [ ] 数据字典/决策记录更新
+    validations:
+      required: true
+
+  - type: textarea
+    id: data
+    attributes:
+      label: 数据与权限
+      description: 需要哪些数据？是否涉及受限资料、个人信息或大文件？
+      placeholder: 附件1 城市-日面板；仅本地 data/local/，不提交。
+
+  - type: input
+    id: due
+    attributes:
+      label: 截止时间
+      placeholder: "YYYY-MM-DD"
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: 依赖与风险
+      description: 依赖的其他 Issue/PR、算力、评审人、已知风险
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 本 Issue 不包含原始数据、受限资料或个人信息
+          required: true
+        - label: 本 Issue 不包含密钥、Token 或密码
+          required: true
