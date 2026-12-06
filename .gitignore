@@ -15,8 +15,8 @@ secrets*.yml
 config.local.*
 settings.local.*
 
-# Raw / private / local data: only documentation is tracked by default.
-# Put received files in data/local/incoming, working files in data/local/working.
+# Raw / private / local data: only data/README.md and approved attachments are tracked.
+# Put unconfirmed files in data/local/incoming, working files in data/local/working.
 # Never use `git add -f` on data files unless the team has approved publication.
 /data/**
 !/data/README.md
@@ -107,3 +107,8 @@ Desktop.ini
 *.run.xml
 *.synctex.gz
 *.toc
+
+# Explicitly approved attachments kept for reproducibility.
+# Add files here only after data/README.md records source, license, size and SHA-256.
+!/data/attachments/
+!/data/attachments/**

@@ -23,7 +23,7 @@ code/
 
 ```bash
 python code/01_prepare/build_panel.py \
-  --data-dir data/local/incoming \
+  --data-dir data/attachments/附件1 \
   --out data/local/working/panel.csv
 ```
 

@@ -2,7 +2,7 @@
 
 数学建模团队协作仓库：维护代码、方法与数据说明、论文源稿和可复现的结果。
 
-> **本仓库是公开仓库。** 原始赛题附件、清洗后的行级数据、受限资料、个人信息、API 密钥和本地配置都不应提交。提交前请确认内容与发布权限。
+> **本仓库是公开仓库。** 原始赛题附件默认不提交；只有 `data/attachments/` 中经团队确认保留、并在 `data/README.md` 登记过的附件例外。个人信息、API 密钥和本地配置仍然不能提交。
 
 ## 目录约定
 
@@ -12,18 +12,18 @@
 | `docs/` | 协作流程、数据政策、数据字典、决策记录 | ✅ |
 | `paper/` | 论文源稿及获准公开的图表 | ✅ |
 | `results/` | 获准公开的聚合结果与复现说明 | ✅ |
-| `data/` | 只跟踪 `data/README.md`；实际数据在 `data/local/` | ⚠️ 仅 README |
+| `data/` | `attachments/` 放按附件编号分类的已确认附件；`local/` 放本地工作数据 | ✅ attachments + README；`local/` 忽略 |
 | `.github/` | Issue/PR 模板、CI | ✅ |
 | `.githooks/` | 本地提交检查钩子 | ✅ |
 
-`data/local/` 已被 `.gitignore` 忽略，克隆仓库不会下载数据。数据清单、来源和 SHA-256 见 [`data/README.md`](data/README.md)。
+`data/attachments/` 随仓库提供，便于直接复现；`data/local/` 被 `.gitignore` 忽略，不随 `git clone` 下载。数据清单、分类、来源和 SHA-256 见 [`data/README.md`](data/README.md)。
 
 ## 当前状态
 
 - 目录骨架和协作规范已建立。
-- 原始附件只保留在本地 `data/local/incoming/`，**不进入当前提交（HEAD）**。
-- 删除当前文件不会自动删除历史中的副本；如确认历史含受限内容，按 [`docs/workflow.md`](docs/workflow.md) 第 8.5 节处理。
-- 提交时由 `code/tools/check_repo.py` 和 CI 拦截数据文件、超大文件和疑似密钥。
+- 8 个附件已按 `附件1`–`附件4` 分类到 `data/attachments/`，**内容保留，没有删除**；`data/local/` 用于未确认或工作数据。
+- 附件仍随仓库跟踪（也在 Git 历史中）；公开授权待确认，若确认不允许公开，按 [`docs/workflow.md`](docs/workflow.md) 第 8.5 节处理。
+- 提交时由 `code/tools/check_repo.py` 和 CI 拦截未批准的数据文件、超大文件和疑似密钥。
 - 仓库尚未添加开源许可证；权属确认后再决定许可方式。
 
 ## 快速开始
@@ -41,7 +41,7 @@ git pull --ff-only
 git switch -c feature/your-task
 ```
 
-数据不随仓库下载。向数据负责人索取附件后，放入 `data/local/incoming/`，按 [`data/README.md`](data/README.md) 核对校验和。
+已确认附件随仓库提供，位于 `data/attachments/`，可按 [`data/README.md`](data/README.md) 核对校验和。未确认或临时数据放 `data/local/`，不进入 Git。
 
 如果还没有被加为 Collaborator，可以先 fork 再向本仓库发 PR；步骤见 [docs/workflow.md](docs/workflow.md) 第 2.7 节。
 
@@ -60,8 +60,8 @@ git switch -c feature/your-task
 
 三条红线：
 
-- 原始/受限数据、行级面板、个人信息 **不进 Git**。
-- 密钥、Token、密码、`.env` **不进 Git**。
+- 原始/受限数据默认 **不进 Git**；唯一例外是 `data/attachments/` 中经确认保留、并在 README 登记的附件。
+- 个人信息、密钥、Token、密码、`.env` **不进 Git**。
 - `main` **只通过 PR 合并**，不直接 push，不 force-push。
 
 详细分级、命名、共享、发布审核和事故处理见 **[docs/data-policy.md](docs/data-policy.md)**。字段与口径见 **[docs/data-dictionary.md](docs/data-dictionary.md)**。
@@ -82,7 +82,7 @@ git switch -c feature/your-task
 | [docs/data-policy.md](docs/data-policy.md) | 数据分级、提交红线、大文件、事故处理 |
 | [docs/data-dictionary.md](docs/data-dictionary.md) | 现有附件的字段、单位与口径陷阱 |
 | [docs/decisions/0000-template.md](docs/decisions/0000-template.md) | 决策记录模板 |
-| [docs/decisions/2026-12-06-attachments-out-of-repo.md](docs/decisions/2026-12-06-attachments-out-of-repo.md) | 附件移出版本库的决定与恢复方式 |
+| [docs/decisions/2026-12-06-attachments-classification.md](docs/decisions/2026-12-06-attachments-classification.md) | 附件按编号分类保留的决定、影响与回退方式 |
 | [code/README.md](code/README.md) | 代码结构与运行约定 |
 | [paper/README.md](paper/README.md) | 论文源稿与图表约定 |
 | [results/README.md](results/README.md) | 结果目录与复现说明 |

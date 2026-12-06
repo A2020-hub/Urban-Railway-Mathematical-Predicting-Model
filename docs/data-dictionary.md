@@ -1,6 +1,6 @@
 # 数据字典
 
-本文件只描述**字段与口径**，不放数据本身。实际文件位于 `data/local/incoming/`，清单与校验和见 [`data/README.md`](../data/README.md)。
+本文件只描述**字段与口径**，不放数据本身。已确认附件位于 `data/attachments/附件1`–`附件4`，本地工作数据在 `data/local/`；清单与校验和见 [`data/README.md`](../data/README.md)。
 
 > 字段名以文件表头为准。不同附件的同名指标可能经过不同清洗步骤，**不要跨表直接混用**。
 

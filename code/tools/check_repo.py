@@ -21,6 +21,7 @@ DEFAULT_MAX_MB = 5.0
 DEFAULT_RESULTS_MAX_MB = 1.0
 LFS_POINTER_PREFIX = b"version https://git-lfs.github.com/spec/v1"
 SELF_EXCLUDE = {"code/tools/check_repo.py"}
+APPROVED_ATTACHMENT_PREFIX = "data/attachments/"
 
 DATA_EXTS = {
     ".csv",
@@ -118,21 +119,23 @@ def is_binary(content: bytes) -> bool:
 
 def check_path(path: str) -> list[str]:
     p = normalize(path)
+    name = Path(p).name
+    approved_attachment = p.startswith(APPROVED_ATTACHMENT_PREFIX)
     problems: list[str] = []
 
-    if Path(p).name.startswith("附件"):
-        problems.append("附件默认视为受限资料；请放 data/local/incoming/，不要提交")
+    if name.startswith("附件") and not approved_attachment:
+        problems.append("附件默认视为受限资料；已批准的附件只能放 data/attachments/")
 
-    if p.startswith("data/") and p not in {"data/README.md"}:
-        problems.append("data/ 只允许 data/README.md；数据文件请放 data/local/")
+    if p.startswith("data/") and p not in {"data/README.md"} and not approved_attachment:
+        problems.append("data/ 只允许 data/README.md 和 data/attachments/ 下已批准的附件")
 
     if any(part in GENERATED_PARTS for part in p.split("/")):
         problems.append("生成物/缓存目录不应提交")
 
-    if p == ".env" or (p.startswith(".env.") and p != ".env.example"):
+    if name == ".env" or (name.startswith(".env.") and name != ".env.example"):
         problems.append("环境变量文件不应提交；需要模板时用 .env.example")
 
-    if p.startswith(("config.local.", "settings.local.")):
+    if name.startswith(("config.local.", "settings.local.")):
         problems.append("本地配置文件不应提交")
 
     if re.search(r"(^|/)(credentials|secrets)[^/]*\.(json|ya?ml)$", p, re.IGNORECASE):
@@ -148,6 +151,8 @@ def check_path(path: str) -> list[str]:
     if suffix in DATA_EXTS:
         if p.startswith("results/") and suffix in RESULTS_ALLOWED_EXTS:
             pass  # size limit is enforced separately
+        elif approved_attachment:
+            pass  # explicitly approved; size limit is enforced separately
         else:
             problems.append(f"数据/归档/模型文件（{suffix}）不应提交；见 docs/data-policy.md")
 

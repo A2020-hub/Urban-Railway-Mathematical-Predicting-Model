@@ -4,7 +4,7 @@
 
 ## 0. 先记住三条红线
 
-1. **原始数据、受限资料、个人信息不进 Git。** 需要共享时走 `data/local/` + 受控网盘，见 [data-policy.md](data-policy.md)。
+1. **原始数据、受限资料、个人信息默认不进 Git。** 唯一例外是 `data/attachments/` 中经确认保留、并在 `data/README.md` 登记的附件；其他数据走 `data/local/` + 受控网盘，见 [data-policy.md](data-policy.md)。
 2. **密钥、Token、密码、带账号的配置文件不进 Git。** `.gitignore` 不是保险箱，提交前必须看 `git diff --cached`。
 3. **`main` 只通过 Pull Request 合并。** 不直接 `git push origin main`，不 force-push `main`。
 
@@ -63,7 +63,7 @@ git config core.hooksPath .githooks
 git config --get core.hooksPath
 ```
 
-期望输出 `.githooks`。之后每次 `git commit` 会自动运行 `code/tools/check_repo.py --staged`，拦截数据文件、超大文件和疑似密钥。
+期望输出 `.githooks`。之后每次 `git commit` 会自动运行 `code/tools/check_repo.py --staged`，拦截未批准的数据文件、超大文件和疑似密钥。
 
 如果钩子没有运行，检查：
 
@@ -72,16 +72,18 @@ git config --get core.hooksPath
 ls -l .githooks/pre-commit
 ```
 
-### 2.5 获取数据（不通过 Git）
+### 2.5 数据在哪里
 
-克隆下来的仓库**没有** `data/local/` 中的附件，这是正常的。向数据负责人索取后：
+已确认保留的附件随仓库提供，按 `附件1`–`附件4` 放在 `data/attachments/`，可直接按 [`data/README.md`](../data/README.md) 核对 SHA-256。
+
+`data/local/` 不会随 `git clone` 下载，需要时创建：
 
 ```bash
 mkdir -p data/local/incoming data/local/working data/local/exports
-# 把附件放入 data/local/incoming/
+# 未确认/临时附件放 data/local/incoming/，不要提交
 ```
 
-然后按 [`data/README.md`](../data/README.md) 核对 SHA-256。
+新增附件是否进入 `data/attachments/`，按 [data-policy.md](data-policy.md) 的审核流程决定。
 
 ### 2.6 可选：登录 GitHub CLI
 
@@ -207,7 +209,7 @@ git diff --stat
 
 重点看：
 
-- 有没有 `data/local/`、`*.csv`、`*.xlsx`、`*.zip` 被误加？
+- 有没有 `data/local/` 或 `data/attachments/` 中未登记的文件被误加？
 - 有没有 `.env`、Token、密码、私人路径？
 - 有没有把调试输出、临时文件、大文件带进来？
 - 改动是否只涉及这个 Issue？
@@ -225,7 +227,7 @@ git diff --cached
 git add -p
 ```
 
-**绝对不要**对数据文件使用 `git add -f`，除非数据负责人和所有者已经书面同意公开。
+**绝对不要**对未登记的数据文件使用 `git add -f`；`data/attachments/` 的例外也必须先经数据负责人和所有者确认，并在 `data/README.md` 登记。
 
 ### 第 7 步：提交
 
@@ -284,7 +286,7 @@ PR 标题和提交信息同风格。PR 描述至少写清：
 gh pr checks --watch
 ```
 
-当前 CI 会运行 `repo-guard`：检查数据文件、超大文件、疑似密钥和 Python 语法。失败时先在本地复现：
+当前 CI 会运行 `repo-guard`：检查未批准的数据文件、超大文件、疑似密钥和 Python 语法。失败时先在本地复现：
 
 ```bash
 python code/tools/check_repo.py --all
@@ -295,7 +297,7 @@ python code/tools/check_repo.py --all
 - [ ] 改动是否只做 Issue 里的事
 - [ ] 代码能否按说明跑通，路径/种子/依赖是否写清
 - [ ] 数字是否能追溯到运行产物
-- [ ] 是否混入原始数据、受限资料、个人信息、密钥
+- [ ] 是否混入未批准的原始数据、受限资料、个人信息、密钥
 - [ ] 是否更新了数据字典/决策记录
 - [ ] 是否引入超大文件或生成物
 
@@ -376,21 +378,30 @@ git push --force-with-lease
 ### 7.1 数据放在哪里
 
 ```text
-data/local/incoming/   # 收到的原始附件，只读
-data/local/working/    # 清洗、插补、特征工程中间产物
-data/local/exports/    # 准备发布/写入论文的导出结果
+data/attachments/附件N/  # 已确认保留、随仓库跟踪的附件
+data/local/incoming/     # 未确认/临时收到的附件，只读
+data/local/working/      # 清洗、插补、特征工程中间产物
+data/local/exports/      # 准备发布/写入论文的导出结果
 ```
 
-`data/local/` 整体被忽略，`git clone` 不会带下来。
+`data/attachments/` 随 `git clone` 下载，新增文件必须在 `data/README.md` 登记；`data/local/` 整体被忽略。
 
 ### 7.2 代码怎么读数据
 
-推荐显式参数：
+推荐显式参数，不要写死路径：
 
 ```bash
 python code/01_prepare/build_panel.py \
-  --data-dir data/local/incoming \
+  --data-dir data/attachments/附件1 \
   --out data/local/working/panel.csv
+```
+
+也可以让脚本分别接收已跟踪附件和本地工作目录：
+
+```bash
+python code/01_prepare/build_panel.py \
+  --data-dir data/attachments \
+  --work-dir data/local/working
 ```
 
 不要写：
@@ -419,10 +430,11 @@ pd.read_csv(r"F:\我的文件\比赛\附件1.csv")   # 错误：私人路径、�
 | 方法说明、数据字典、决策记录 | ✅ |
 | 论文源稿、获准公开的图 | ✅ |
 | 聚合后的、获准公开的小结果表 | ✅（放 `results/`，需评审） |
-| 原始/清洗后的行级数据 | ❌ |
+| `data/attachments/` 中已登记的附件 | ✅（受控例外，需授权/清单/大小检查） |
+| 未登记的原始/清洗后的行级数据 | ❌ |
 | 受限资料、个人信息 | ❌ |
 | 密钥、Token、密码、`.env` | ❌ |
-| 大压缩包、模型权重、缓存 | ❌（除非走 Release/LFS 并获批） |
+| 未批准的大压缩包、模型权重、缓存 | ❌（除非走 Release/LFS 并获批） |
 
 ## 8. 大文件与敏感内容
 
@@ -430,12 +442,12 @@ pd.read_csv(r"F:\我的文件\比赛\附件1.csv")   # 错误：私人路径、�
 
 | 大小 | 处理 |
 |---|---|
-| < 5 MB | 正常评审；确认不是数据/生成物 |
+| < 5 MB | 正常评审；数据文件仅限 `data/attachments/` 中已登记的附件 |
 | 5–20 MB | 默认拦截；必须说明理由，优先放 Release 或 LFS |
 | > 20 MB | 不进 Git；用 GitHub Release、受控网盘或 Git LFS（需所有者批准） |
 | > 100 MB | GitHub 直接拒绝；必须用 Release/LFS |
 
-Git 一旦提交过大文件，它会永久留在 `.git` 历史里，让所有人的克隆变慢。**在提交前拦截，比事后清理便宜得多。**
+Git 一旦提交过大文件，它会永久留在 `.git` 历史里，让所有人的克隆变慢。**在提交前拦截，比事后清理便宜得多。** 当前 `附件1_完整清洗面板.zip` 约 4.98 MiB，刚好在 5 MiB 阈值内；替换成更大文件前先走 Release/LFS 评审。
 
 ### 8.2 确实需要版本管理的大二进制
 
@@ -453,7 +465,7 @@ git commit -m "docs: add approved framework figure"
 
 - 每个队友都要安装 Git LFS，否则拿到的是指针文件。
 - GitHub Free 的 LFS 存储/流量有额度，团队要约定谁清理、何时归档。
-- **LFS 不是原始数据的存放处**；受限数据仍然不能进仓库。
+- **LFS 不是未确认数据的避风港**；受限数据仍然不能进仓库，`data/attachments/` 中已登记的附件是唯一例外。
 
 ### 8.3 密钥泄露
 
@@ -482,7 +494,7 @@ git restore --staged .env
 ### 8.4 数据误提交
 
 1. 停止合并，先判断数据是否受限、是否含个人信息、是否已公开。
-2. 从当前版本移除，更新 `data/README.md` 与 `.gitignore`。
+2. 如果是**未登记**的数据：从当前版本移除，更新 `data/README.md` 与 `.gitignore`；如果团队决定保留，按 `data-policy.md` 移到 `data/attachments/` 并登记。
 3. 如果数据敏感或授权不明，按 8.5 清理历史；仅删除当前文件不够。
 4. 通知数据负责人和所有者；公开仓库还要评估是否需要联系 GitHub 支持清理缓存视图。
 5. 记住：**已经公开过的内容要假设已被下载**，清理历史只能降低后续暴露。
@@ -510,11 +522,11 @@ cd ..
 git clone https://github.com/A2020-hub/Urban-Railway-Mathematical-Predicting-Model.git repo-clean
 cd repo-clean
 
-# 移除根目录所有 `附件*` 历史
-git filter-repo --invert-paths --path-glob '附件*'
+# 移除历史中根目录的 `附件*`，以及 data/attachments 目录
+git filter-repo --invert-paths --path-glob '附件*' --path 'data/attachments'
 ```
 
-如果是其他路径，把 `--path-glob` 换成明确的 `--path`。清理后检查：
+如果只想移除部分文件，把 `--path` 换成明确的文件路径。清理后检查：
 
 ```bash
 git log --oneline --all
@@ -599,7 +611,7 @@ Release 附件里不放受限数据、个人信息或密钥。
 | 误暂存了数据/密钥 | `git restore --staged <file>`，把文件移出仓库或改成模板，再检查 `git diff --cached` |
 | 钩子没运行 | `git config core.hooksPath .githooks` |
 | CI 的 `repo-guard` 失败 | 本地运行 `python code/tools/check_repo.py --all`，按提示删除/移动文件 |
-| 克隆后没有数据 | 正常；向数据负责人索取，放 `data/local/incoming/` |
+| 克隆后没有 `data/local/` | 正常；已确认附件在 `data/attachments/`，本地工作目录按需创建 |
 | Windows 换行符变化 | `.gitattributes` 已统一为 LF；不要全局设置奇怪的 `core.autocrlf` |
 | 队友 force-push 了共享分支 | 先停手，确认对方意图；用 `git fetch` + `git reset --hard origin/<branch>` 前先备份本地提交 |
 | 论文数字和代码对不上 | 以 `results/` 的运行产物为准，补运行记录；不要手改数字 |

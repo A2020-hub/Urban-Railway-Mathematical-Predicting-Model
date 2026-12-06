@@ -1,6 +1,10 @@
 # Normalize text files across Windows/macOS/Linux contributors.
 * text=auto eol=lf
 
+# Approved attachments must keep their original bytes (including line endings)
+# and should not produce huge text diffs; treat them as binary.
+data/attachments/** binary
+
 # Mark common binary formats so Git does not try to diff them as text.
 *.png binary
 *.jpg binary

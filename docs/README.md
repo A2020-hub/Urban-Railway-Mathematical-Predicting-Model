@@ -8,7 +8,7 @@
 | [data-policy.md](data-policy.md) | 数据分级、本地目录、提交红线、大文件、发布审核与事故处理 |
 | [data-dictionary.md](data-dictionary.md) | 现有附件的数据集、粒度、关键字段、单位与口径陷阱 |
 | [decisions/0000-template.md](decisions/0000-template.md) | 数据口径、方法或流程决策的记录模板（ADR） |
-| [decisions/2026-12-06-attachments-out-of-repo.md](decisions/2026-12-06-attachments-out-of-repo.md) | 附件移出版本库的决定、影响与恢复方式 |
+| [decisions/2026-12-06-attachments-classification.md](decisions/2026-12-06-attachments-classification.md) | 附件按编号分类保留的决定、影响与回退方式 |
 
 ## 写文档的约定
 
