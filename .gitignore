@@ -40,6 +40,9 @@ settings.local.*
 *.7z
 *.rar
 
+# Contest attachments kept at repository root: local only, see data/README.md
+/附件*
+
 # Python environments and generated files
 .venv/
 venv/

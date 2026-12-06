@@ -6,18 +6,20 @@
 
 ## 目录约定
 
-- `code/`：数据处理、模型与绘图脚本。
-- `docs/`：方法说明、数据字典与团队决策记录。
-- `paper/`：论文源稿及获准公开的图表。
-- `results/`：获准公开的结果及复现说明。
-- `data/`：本地数据目录；默认不提交数据文件，只维护说明文档。
+```
+code/      数据处理、模型与绘图脚本
+docs/      方法说明、数据字典与团队决策记录
+paper/     论文源稿及获准公开的图表
+results/   获准公开的结果及复现说明
+data/      本地数据目录，只提交说明文档
+```
 
-以上目录可在加入首个文件时创建。当前初始版本不包含比赛附件与原始数据。
+各目录的具体约定见其中的 `README.md`。数据文件不随仓库分发：附件放在本地 `data/`，文件清单、规模与校验值见 [data/README.md](data/README.md)，口径上的决定记在 [docs/decisions/](docs/decisions/)。
 
 ## 开始协作
 
 1. 仓库所有者在 GitHub 的 **Settings → Collaborators → Add people** 中邀请队友。
-2. 队友接受邀请后，使用仓库页面 **Code** 按钮中的 HTTPS 地址克隆仓库。
+2. 队友接受邀请后，使用仓库页面 **Code** 按钮中的 HTTPS 地址克隆仓库。还没拿到推送权限时，可以先 fork 本仓库，在个人分支上提交，再向本仓库发起 Pull Request。
 3. 每个任务新建分支，例如 `feature/daily-forecast` 或 `docs/data-rules`。
 4. 提交并推送任务分支，在 GitHub 创建 Pull Request，由另一名队友检查后合并到 `main`。
 5. 开始下一项工作前，切换到 `main` 并拉取最新版本。
