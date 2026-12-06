@@ -1,0 +1,77 @@
+# Credentials and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+credentials*.yaml
+credentials*.yml
+secrets*.json
+secrets*.yaml
+secrets*.yml
+config.local.*
+settings.local.*
+
+# Raw / private / local data: only documentation is tracked by default
+/data/**
+!/data/README.md
+/data_raw/
+/raw_data/
+/private/
+/local/
+/work_notes/
+/output/
+/cleaned_data/
+/cleaned_data_conservative/
+
+# Tables and original contest attachments require an explicit publication review
+*.xlsx
+*.xls
+*.csv
+*.parquet
+*.feather
+*.db
+*.sqlite
+*.sqlite3
+*.zip
+*.7z
+*.rar
+
+# Python environments and generated files
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Package caches and editor settings
+node_modules/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
+*.tmp
+~$*
+
+# LaTeX build intermediates
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
