@@ -1,17 +1,17 @@
 # Ethon & Dawnlight · 城市轨道交通数学建模
 
-团队在这里协作完成城市轨道交通赛题，维护数据口径、建模代码、实验结果和论文。第一次接手小问，先在下表找到要交付的结果，再打开对应资料。团队知识库的入口是《00-数学建模知识库资料总指导》，可在 Dify 中按文档标题检索。
+团队在这里协作完成城市轨道交通赛题，维护数据口径、建模代码、实验结果和论文。第一次接手小问，先在下表找到要交付的结果，再打开对应资料。团队知识库的入口是 [`docs/knowledge-base/README.md`](docs/knowledge-base/README.md)（《00-数学建模知识库资料总指导》），可在 Dify 中按文档标题检索。
 
 ## 按小问找资料
 
 | 我正在做什么 | 先读什么 | 本次交给队友什么 |
 |---|---|---|
-| 拆解赛题 | 知识库「赛题解读」中的《B题_赛题硬性约束与排雷清单》，再读《全流程》 | 一张任务单，列出城市范围、时间粒度、交付格式和验收条件 |
-| 问题 1 · 解释日客流影响因素 | 知识库「问题5」目录中的《城市轨道交通客流缺失与零值原因官方核查报告》；对照[附件 1 清单](data/README.md) | 缺失、停运、零值的处理依据，以及各因素的效应方向与量级 |
-| 问题 2 · 预测 24 城 11 月逐日客流 | 知识库「模型选择/chapter06」和《forecasting_validation_notes》；结合[结果复现要求](results/README.md) | 同一起报日下候选模型与基线的分步误差，以及按城市名匹配的逐日预测表 |
-| 问题 3 · 预测月度客运强度 | [附件 2 数据说明](data/README.md)、赛题硬约束与预测检验笔记 | 从 55 城输入中按题意排除珠海，记录其余 54 城的强度口径、预测值和升降期判定依据 |
-| 问题 4 · 城市分类 | 知识库「模型选择/chapter05」；查[附件 2–4 字段说明](data/README.md)核对运营年限和人口年份 | 分类名单、各类客流特征、差异化运营建议 |
-| 问题 5 · 运营情景与优化 | 《全流程》的第 5 问、知识库「模型选择/chapter04」；需要近似求解时再查 chapter07 | 情景假设、可行基线、方案收益和逐条约束回代结果 |
+| 拆解赛题 | [赛题解读](docs/knowledge-base/problem-analysis/B题_赛题硬性约束与排雷清单.md)，再读[《全流程》](docs/knowledge-base/modeling-workflow/full-process.md) | 一张任务单，列出城市范围、时间粒度、交付格式和验收条件 |
+| 问题 1 · 解释日客流影响因素 | [缺失/零值核查报告](docs/knowledge-base/data-preprocessing/missing-zero-evidence-report.md)；对照[附件 1 清单](data/README.md) | 缺失、停运、零值的处理依据，以及各因素的效应方向与量级 |
+| 问题 2 · 预测 24 城 11 月逐日客流 | [模型选择/chapter06](docs/knowledge-base/model-selection/chapter06/) 和[预测检验笔记](docs/knowledge-base/modeling-workflow/forecasting_validation_notes.md)；结合[结果复现要求](results/README.md) | 同一起报日下候选模型与基线的分步误差，以及按城市名匹配的逐日预测表 |
+| 问题 3 · 预测月度客运强度 | [附件 2 数据说明](data/README.md)、[赛题硬约束](docs/knowledge-base/problem-analysis/B题_赛题硬性约束与排雷清单.md)与[预测检验笔记](docs/knowledge-base/modeling-workflow/forecasting_validation_notes.md) | 从 55 城输入中按题意排除珠海，记录其余 54 城的强度口径、预测值和升降期判定依据 |
+| 问题 4 · 城市分类 | [模型选择/chapter05](docs/knowledge-base/model-selection/chapter05/)；查[附件 2–4 字段说明](data/README.md)核对运营年限和人口年份 | 分类名单、各类客流特征、差异化运营建议 |
+| 问题 5 · 运营情景与优化 | [《全流程》](docs/knowledge-base/modeling-workflow/full-process.md)的第 5 问、[模型选择/chapter04](docs/knowledge-base/model-selection/chapter04/)；需要近似求解时再查 [chapter07](docs/knowledge-base/model-selection/chapter07/) | 情景假设、可行基线、方案收益和逐条约束回代结果 |
 
 **Dify 查询示例**　“问题 2 要预测 24 城 11 月逐日客流。怎样选季节朴素基线，并在相同起报日比较候选模型？”检索时带上任务、数据粒度和待解决的问题。引用检索命中的正文段落；运行模型时，把选定版本的数据交给计算脚本。
 
@@ -65,6 +65,7 @@
 
 - 目录骨架和协作规范已建立。
 - 8 个附件已按 `附件1`–`附件4` 分类到 `data/attachments/`，**内容保留，没有删除**；`data/local/` 用于未确认或工作数据。
+- 本地数学建模知识库已导入 `docs/knowledge-base/`（赛题解读、建模流程、模型选择、数据预处理、问题 5）；大型 PDF、论文图片和派生数据未上传，原因见知识库索引。
 - 附件仍随仓库跟踪（也在 Git 历史中）；公开授权待确认，若确认不允许公开，按 [`docs/workflow.md`](docs/workflow.md) 第 8.5 节处理。
 - 提交时由 `code/tools/check_repo.py` 和 CI 拦截未批准的数据文件、超大文件和疑似密钥。
 - 仓库尚未添加开源许可证；权属确认后再决定许可方式。
@@ -124,6 +125,7 @@ git switch -c feature/your-task
 | [docs/workflow.md](docs/workflow.md) | 从环境配置到 PR 合并的完整协作流程 |
 | [docs/data-policy.md](docs/data-policy.md) | 数据分级、提交红线、大文件、事故处理 |
 | [docs/data-dictionary.md](docs/data-dictionary.md) | 现有附件的字段、单位与口径陷阱 |
+| [docs/knowledge-base/README.md](docs/knowledge-base/README.md) | 数学建模知识库总指导：赛题解读、建模流程、模型选择、数据预处理、问题 5 |
 | [docs/decisions/0000-template.md](docs/decisions/0000-template.md) | 决策记录模板 |
 | [docs/decisions/2026-12-06-attachments-classification.md](docs/decisions/2026-12-06-attachments-classification.md) | 附件按编号分类保留的决定、影响与回退方式 |
 | [code/README.md](code/README.md) | 代码结构与运行约定 |
