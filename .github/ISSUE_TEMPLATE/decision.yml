@@ -1,0 +1,59 @@
+name: 决策记录
+description: 记录需要团队确认的数据口径、方法、流程或论文决策
+title: "[决策] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        影响论文数字、数据口径或复现方式的决定，必须留下记录。
+        讨论完成后，把结论写入 `docs/decisions/`，不要只停留在 Issue 里。
+
+  - type: textarea
+    id: background
+    attributes:
+      label: 背景
+      description: 为什么必须现在决定？有哪些约束？
+    validations:
+      required: true
+
+  - type: textarea
+    id: options
+    attributes:
+      label: 选项
+      description: 列出至少两个方案，以及各自的优点、代价和风险
+      placeholder: |
+        A. ...
+        B. ...
+        C. 不做/维持现状...
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 依据
+      description: 数据、实验、文献、比赛规则或团队讨论；没有依据就写“依据不足”
+    validations:
+      required: true
+
+  - type: textarea
+    id: decision
+    attributes:
+      label: 建议决定
+      description: 你倾向哪个方案？做什么、不做什么？
+
+  - type: input
+    id: deadline
+    attributes:
+      label: 需要决定的日期
+      placeholder: "YYYY-MM-DD"
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 后续
+      options:
+        - label: 结论将写入 docs/decisions/ 并附日期、参与者、依据
+          required: true
+        - label: 会同步更新数据字典/代码/结果说明（如适用）
+          required: true

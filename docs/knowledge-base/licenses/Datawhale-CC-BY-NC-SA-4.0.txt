@@ -1,0 +1,16 @@
+Datawhale《数学建模导论》许可说明
+
+本仓库收录的以下 4 章来自 datawhalechina/intro-mathmodel：
+- 第7章-权重生成与评价模型.md
+- 第8章-时间序列.md
+- 第三章-函数极值与规划模型.md
+- 第五章-进化计算与群体智能.md
+
+原作品采用“知识共享署名-非商业性使用-相同方式共享 4.0 国际许可协议”
+（CC BY-NC-SA 4.0）进行许可。
+
+许可全文：https://creativecommons.org/licenses/by-nc-sa/4.0/
+项目地址：https://github.com/datawhalechina/intro-mathmodel
+
+使用时请保留 Datawhale 署名、项目链接与本许可说明；不得用于商业用途；
+如修改后分发，需以相同许可共享。

@@ -1,0 +1,16 @@
+#!/bin/sh
+# Local pre-commit guard. Enable once with:
+#   git config core.hooksPath .githooks
+set -eu
+
+ROOT=$(git rev-parse --show-toplevel)
+cd "$ROOT"
+
+for candidate in python python3 py; do
+    if command -v "$candidate" >/dev/null 2>&1 && "$candidate" -c "import sys" >/dev/null 2>&1; then
+        exec "$candidate" code/tools/check_repo.py --staged
+    fi
+done
+
+echo "repo-guard: 未找到可用的 Python，跳过本地检查；CI 仍会检查。" >&2
+exit 0

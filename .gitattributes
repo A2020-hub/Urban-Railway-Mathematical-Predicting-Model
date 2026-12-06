@@ -1,0 +1,21 @@
+# Normalize text files across Windows/macOS/Linux contributors.
+* text=auto eol=lf
+
+# Approved attachments must keep their original bytes (including line endings)
+# and should not produce huge text diffs; treat them as binary.
+data/knowledge-base/** binary
+
+# Mark common binary formats so Git does not try to diff them as text.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.pdf binary
+*.docx binary
+*.pptx binary
+*.xlsx binary
+*.zip binary
+
+# LaTeX-generated PDFs and large figures should be published as release assets
+# unless the team explicitly agrees to track them. See docs/workflow.md.

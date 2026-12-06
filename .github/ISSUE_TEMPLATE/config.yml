@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 协作流程与命令
+    url: https://github.com/A2020-hub/Urban-Railway-Mathematical-Predicting-Model/blob/main/docs/workflow.md
+    about: 分支、提交、PR、评审、数据与大文件规则
+  - name: 数据与敏感内容政策
+    url: https://github.com/A2020-hub/Urban-Railway-Mathematical-Predicting-Model/blob/main/docs/data-policy.md
+    about: 提交红线、数据分级、共享与事故处理
