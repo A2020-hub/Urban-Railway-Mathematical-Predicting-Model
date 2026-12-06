@@ -1,6 +1,6 @@
 # 数据预处理资料
 
-本目录只放**说明文档**，不重复存放数据。实际附件已经在 `data/attachments/`，清单与 SHA-256 见 [`data/README.md`](../../../data/README.md)。
+本目录只放**说明文档**，不重复存放数据。实际附件已经在 `data/knowledge-base/`，清单与 SHA-256 见 [`data/README.md`](../../../data/README.md)。
 
 ## 文件
 
@@ -12,18 +12,18 @@
 
 ## 与本地知识库 `数据预处理/` 的对应
 
-本地 `数据预处理/` 中的 8 个附件与仓库 `data/attachments/` 内容一致，未重复上传：
+本地 `数据预处理/` 中的 8 个附件与仓库 `data/knowledge-base/` 内容一致，未重复上传：
 
 | 本地文件 | 仓库位置 |
 |---|---|
-| `附件1_城市统计.csv` | `data/attachments/附件1/附件1_城市统计.csv` |
-| `附件1_数据质量报告.xlsx` | `data/attachments/附件1/附件1_数据质量报告.xlsx` |
-| `附件1_完整清洗面板.zip` | `data/attachments/附件1/附件1_完整清洗面板.zip` |
-| `附件2_城市统计.csv` | `data/attachments/附件2/附件2_城市统计.csv` |
-| `附件2_完整清洗面板.csv` | `data/attachments/附件2/附件2_完整清洗面板.csv` |
-| `附件2_强度透视表.csv` | `data/attachments/附件2/附件2_强度透视表.csv` |
-| `附件3_运营信息.csv` | `data/attachments/附件3/附件3_运营信息.csv` |
-| `附件4_人口长表.csv` | `data/attachments/附件4/附件4_人口长表.csv` |
+| `附件1_城市统计.csv` | `data/knowledge-base/附件1/附件1_城市统计.csv` |
+| `附件1_数据质量报告.xlsx` | `data/knowledge-base/附件1/附件1_数据质量报告.xlsx` |
+| `附件1_完整清洗面板.zip` | `data/knowledge-base/附件1/附件1_完整清洗面板.zip` |
+| `附件2_城市统计.csv` | `data/knowledge-base/附件2/附件2_城市统计.csv` |
+| `附件2_完整清洗面板.csv` | `data/knowledge-base/附件2/附件2_完整清洗面板.csv` |
+| `附件2_强度透视表.csv` | `data/knowledge-base/附件2/附件2_强度透视表.csv` |
+| `附件3_运营信息.csv` | `data/knowledge-base/附件3/附件3_运营信息.csv` |
+| `附件4_人口长表.csv` | `data/knowledge-base/附件4/附件4_人口长表.csv` |
 
 两个派生压缩包 `cleaned_data(1).zip`、`cleaned_data_conservative（保守清洗版）(1).zip` 是数据，不是知识文档，**未上传**；说明见 [`../external-references.md`](../external-references.md)。
 

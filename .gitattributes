@@ -3,7 +3,7 @@
 
 # Approved attachments must keep their original bytes (including line endings)
 # and should not produce huge text diffs; treat them as binary.
-data/attachments/** binary
+data/knowledge-base/** binary
 
 # Mark common binary formats so Git does not try to diff them as text.
 *.png binary

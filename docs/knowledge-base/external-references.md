@@ -27,7 +27,7 @@
 | `数据预处理/cleaned_data(1).zip` | 5.53 MB | **未上传** | 派生数据，不是知识文档；交给 Python/数据目录 |
 | `数据预处理/cleaned_data_conservative（保守清洗版）(1).zip` | 5.02 MB | **未上传** | 同上；是缺失值核查报告的输入版本 |
 
-仓库不重复存放这些数据。已有 8 个附件在 `data/attachments/`，说明见 [`data/README.md`](../../data/README.md)。如果团队需要把清洗面板也纳入版本管理，先按 `docs/data-policy.md` 做发布评审，再决定 Release/LFS/私有存储。
+仓库不重复存放这些数据。已有 8 个附件在 `data/knowledge-base/`，说明见 [`data/README.md`](../../data/README.md)。如果团队需要把清洗面板也纳入版本管理，先按 `docs/data-policy.md` 做发布评审，再决定 Release/LFS/私有存储。
 
 ## 3. 论文参考图片
 

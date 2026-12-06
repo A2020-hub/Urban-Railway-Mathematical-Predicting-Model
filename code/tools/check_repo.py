@@ -21,7 +21,7 @@ DEFAULT_MAX_MB = 5.0
 DEFAULT_RESULTS_MAX_MB = 1.0
 LFS_POINTER_PREFIX = b"version https://git-lfs.github.com/spec/v1"
 SELF_EXCLUDE = {"code/tools/check_repo.py"}
-APPROVED_ATTACHMENT_PREFIX = "data/attachments/"
+APPROVED_ATTACHMENT_PREFIX = "data/knowledge-base/"
 
 DATA_EXTS = {
     ".csv",
@@ -124,10 +124,10 @@ def check_path(path: str) -> list[str]:
     problems: list[str] = []
 
     if name.startswith("附件") and not approved_attachment:
-        problems.append("附件默认视为受限资料；已批准的附件只能放 data/attachments/")
+        problems.append("附件默认视为受限资料；已批准的附件只能放 data/knowledge-base/")
 
     if p.startswith("data/") and p not in {"data/README.md"} and not approved_attachment:
-        problems.append("data/ 只允许 data/README.md 和 data/attachments/ 下已批准的附件")
+        problems.append("data/ 只允许 data/README.md 和 data/knowledge-base/ 下已批准的附件")
 
     if any(part in GENERATED_PARTS for part in p.split("/")):
         problems.append("生成物/缓存目录不应提交")

@@ -31,7 +31,7 @@ results/
 # 日客流基线（2026-12-06）
 
 - Commit: `abc1234`
-- 命令: `python code/03_models/train_baseline.py --data-dir data/attachments/附件1 --out results/daily-baseline/20261206_abc1234`
+- 命令: `python code/03_models/train_baseline.py --data-dir data/knowledge-base/附件1 --out results/daily-baseline/20261206_abc1234`
 - 输入: `附件1_完整清洗面板.zip`，SHA-256 `531d...`
 - 种子: 42
 - 输出: `metrics.csv`, `figures/pred_vs_actual.png`

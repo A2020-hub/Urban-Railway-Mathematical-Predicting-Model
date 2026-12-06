@@ -2,7 +2,7 @@
 
 本仓库是**公开仓库**。这条事实决定了所有数据规则：只要进入 Git，就应当视为已经公开。
 
-默认规则是数据不进 Git。唯一例外是 `data/attachments/` 中**经团队确认保留、并在 `data/README.md` 登记过**的附件；这是为了复现而做的受控例外，不代表授权结论。
+默认规则是数据不进 Git。唯一例外是 `data/knowledge-base/` 中**经团队确认保留、并在 `data/README.md` 登记过**的附件；这是为了复现而做的受控例外，不代表授权结论。
 
 ## 1. 数据分级
 
@@ -10,7 +10,7 @@
 |---|---|---|---|
 | 公开 | 代码、方法说明、论文源稿、获准公开的聚合图/表 | `code/`、`docs/`、`paper/`、`results/` | ✅ |
 | 团队内部 | 未定稿的分析、内部讨论记录、待确认的中间结果 | 本地/受控网盘 | ❌（确认可公开后再进） |
-| 受限 | 原始赛题附件、清洗后的行级数据、含个人信息的表、有许可限制的数据 | `data/attachments/`（已确认保留）或 `data/local/` + 受控网盘 | ⚠️ 仅 `data/attachments/` 例外 |
+| 受限 | 原始赛题附件、清洗后的行级数据、含个人信息的表、有许可限制的数据 | `data/knowledge-base/`（已确认保留）或 `data/local/` + 受控网盘 | ⚠️ 仅 `data/knowledge-base/` 例外 |
 | 秘密 | API Key、Token、密码、私钥、带账号的连接串 | 密码管理器/环境变量 | ❌ |
 
 判断不确定时，按更严格的级别处理。附件保留在公开仓库前，必须在 `data/README.md` 写清“授权待确认/已确认”的状态。
@@ -26,21 +26,21 @@
 - 带私人路径、内网地址、数据库密码的配置或日志
 - 大压缩包、缓存、虚拟环境、日志、临时导出
 
-**唯一例外**：`data/attachments/` 下经数据负责人和所有者确认、并在 `data/README.md` 登记了来源/授权/大小的附件。例外也必须遵守第 8 节的大小限制，不能放模型权重或未登记的新数据。
+**唯一例外**：`data/knowledge-base/` 下经数据负责人和所有者确认、并在 `data/README.md` 登记了来源/授权/大小的附件。例外也必须遵守第 8 节的大小限制，不能放模型权重或未登记的新数据。
 
 `.gitignore` 只是辅助：
 
 - 它只对**尚未被跟踪**的文件生效。
 - 它不能识别所有敏感文件名。
 - 它不能替代 `git diff --cached` 的人工检查。
-- `data/attachments/` 的例外是显式配置的；其他路径仍然忽略，禁止用 `git add -f` 绕过审核。
+- `data/knowledge-base/` 的例外是显式配置的；其他路径仍然忽略，禁止用 `git add -f` 绕过审核。
 
 ## 3. 数据目录与命名
 
 ```text
 data/
 ├── README.md              # 清单、来源、校验和
-├── attachments/           # 已确认保留的附件，按附件编号分类（被跟踪）
+├── knowledge-base/        # 已确认保留的附件，按附件编号分类（被跟踪）
 │   ├── 附件1/
 │   ├── 附件2/
 │   ├── 附件3/
@@ -60,7 +60,7 @@ YYYYMMDD_来源_主题_v版本.扩展名
 
 要求：
 
-- 已确认附件放 `data/attachments/<附件编号>/`，保持原文件名和只读状态。
+- 已确认附件放 `data/knowledge-base/<附件编号>/`，保持原文件名和只读状态。
 - 未确认数据放 `data/local/incoming/`，不要提交。
 - 不用空格、中文标点、`最终版`、`最终版2`、`真的最终版`。
 - 派生文件放 `working/`，并在文件名或同目录 `README.md` 中写清生成脚本。
@@ -72,7 +72,7 @@ YYYYMMDD_来源_主题_v版本.扩展名
 
 | 字段 | 说明 |
 |---|---|
-| 路径 | `data/attachments/附件N/...` 或本地路径 |
+| 路径 | `data/knowledge-base/附件N/...` 或本地路径 |
 | 大小 | 字节数 |
 | SHA-256 | 校验和 |
 | 来源 | 比赛/机构/公开链接（不放私人链接） |
@@ -84,11 +84,11 @@ YYYYMMDD_来源_主题_v版本.扩展名
 校验示例：
 
 ```powershell
-Get-FileHash -Algorithm SHA256 data/attachments/附件1/附件1_城市统计.csv
+Get-FileHash -Algorithm SHA256 data/knowledge-base/附件1/附件1_城市统计.csv
 ```
 
 ```bash
-sha256sum data/attachments/附件1/附件1_城市统计.csv
+sha256sum data/knowledge-base/附件1/附件1_城市统计.csv
 ```
 
 新增或替换数据时，同步更新清单和校验和；不要只改本地文件。
@@ -131,7 +131,7 @@ sha256sum data/attachments/附件1/附件1_城市统计.csv
 - [ ] 图表没有暴露受限字段、文件名、路径或账号
 - [ ] 数据负责人和仓库所有者知情
 - [ ] `data/README.md` 的口径与校验和已更新
-- [ ] 如果是 `data/attachments/` 的附件：已登记路径、大小、SHA-256 和“授权待确认/已确认”状态
+- [ ] 如果是 `data/knowledge-base/` 的附件：已登记路径、大小、SHA-256 和“授权待确认/已确认”状态
 
 不确定就停在本地，先开 Issue 讨论。公开授权未确认时，不要把附件再发到公开 Issue/PR/Release；已在仓库中的附件应尽快确认授权，必要时迁移并清理历史。
 
@@ -147,7 +147,7 @@ sha256sum data/attachments/附件1/附件1_城市统计.csv
 优先顺序：
 
 1. **不放进 Git**：未确认数据、模型权重、中间产物。
-2. **`data/attachments/`**：仅限已确认保留、需要随仓库复现的附件；必须登记并受大小限制。
+2. **`data/knowledge-base/`**：仅限已确认保留、需要随仓库复现的附件；必须登记并受大小限制。
 3. **GitHub Release**：论文 PDF、已批准的数据集快照、提交归档。
 4. **Git LFS**：确实需要版本管理的小型二进制（需所有者批准、全队安装）。
 5. **普通 Git**：只放小体积、可 diff、必要的文件。
@@ -190,7 +190,7 @@ git diff --cached
 ```
 
 - [ ] 没有 `data/local/` 下的文件
-- [ ] 没有未登记的 `*.csv`、`*.xlsx`、`*.zip` 等数据/压缩包；`data/attachments/` 中只有 `data/README.md` 清单内的文件
+- [ ] 没有未登记的 `*.csv`、`*.xlsx`、`*.zip` 等数据/压缩包；`data/knowledge-base/` 中只有 `data/README.md` 清单内的文件
 - [ ] 没有 `.env`、Token、密码、私钥
 - [ ] 没有私人路径、内网地址、账号
 - [ ] 没有 5 MB 以上的意外文件

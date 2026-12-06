@@ -28,4 +28,4 @@
 
 ## 数据附件
 
-`data/attachments/` 中的 8 个比赛附件由团队上传，来源与公开授权仍待确认，详见 [`data/README.md`](../../data/README.md)。本目录不重复存放这些数据，只在 `data-preprocessing/README.md` 中说明映射关系。
+`data/knowledge-base/` 中的 8 个比赛附件由团队上传，来源与公开授权仍待确认，详见 [`data/README.md`](../../data/README.md)。本目录不重复存放这些数据，只在 `data-preprocessing/README.md` 中说明映射关系。

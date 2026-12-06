@@ -110,5 +110,5 @@ Desktop.ini
 
 # Explicitly approved attachments kept for reproducibility.
 # Add files here only after data/README.md records source, license, size and SHA-256.
-!/data/attachments/
-!/data/attachments/**
+!/data/knowledge-base/
+!/data/knowledge-base/**
